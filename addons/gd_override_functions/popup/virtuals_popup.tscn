@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://cs744ege7je66"]
+[gd_scene format=3 uid="uid://cs744ege7je66"]
 
 [ext_resource type="Script" uid="uid://dr0ybrl2ogq1s" path="res://addons/gd_override_functions/popup/virtuals_popup.gd" id="1_1wgbw"]
 [ext_resource type="Texture2D" uid="uid://due8myi87uyp" path="res://addons/gd_override_functions/popup/icon/default.png" id="2_1udd6"]
@@ -7,6 +7,7 @@
 [ext_resource type="StyleBox" uid="uid://3kguht0js125" path="res://addons/gd_override_functions/popup/button/pressed.tres" id="3_bpsl1"]
 [ext_resource type="Texture2D" uid="uid://cdkalydlqn631" path="res://addons/gd_override_functions/popup/icon/func_private.png" id="4_7bskm"]
 [ext_resource type="Texture2D" uid="uid://dv25xdh44bfla" path="res://addons/gd_override_functions/popup/icon/InterfaceScript.png" id="5_7bskm"]
+[ext_resource type="Texture2D" uid="uid://dqhbs5wdjcsjk" path="res://addons/gd_override_functions/popup/icon/static.svg" id="6_rafhq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iq5ej"]
 bg_color = Color(0.352765, 0.124129, 0.353458, 1)
@@ -20,10 +21,11 @@ corner_radius_top_right = 2
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_knkse"]
 bg_color = Color(0.196078, 0.392157, 0.588235, 1)
 
-[node name="Virtuals" type="PopupPanel" node_paths=PackedStringArray("tree", "accept_button", "cancel_button", "check_generate_at_line", "interface_generate_button", "virtual_generate_button", "order_button", "public_button", "protected_button", "private_button", "interface_button")]
+[node name="Virtuals" type="PopupPanel" unique_id=722169186 node_paths=PackedStringArray("tree", "accept_button", "cancel_button", "check_generate_at_line", "interface_generate_button", "virtual_generate_button", "order_button", "static_button", "public_button", "protected_button", "private_button", "interface_button")]
+oversampling_override = 1.0
 title = "GD Override Functions"
 initial_position = 4
-size = Vector2i(526, 512)
+size = Vector2i(819, 512)
 visible = true
 transient_to_focused = true
 unresizable = false
@@ -36,46 +38,47 @@ check_generate_at_line = NodePath("Container/CheckConfig0")
 interface_generate_button = NodePath("Container/HBoxContainer/interface_generate_btn")
 virtual_generate_button = NodePath("Container/HBoxContainer/virtual_generate_btn")
 order_button = NodePath("Container/HBoxContainer/order")
+static_button = NodePath("Container/HBoxContainer/static_btn")
 public_button = NodePath("Container/HBoxContainer/public_btn")
 protected_button = NodePath("Container/HBoxContainer/protected_btn")
 private_button = NodePath("Container/HBoxContainer/private_btn")
 interface_button = NodePath("Container/HBoxContainer/interface_btn")
 
-[node name="Container" type="VBoxContainer" parent="."]
+[node name="Container" type="VBoxContainer" parent="." unique_id=1452873816]
 offset_left = 4.0
 offset_top = 4.0
-offset_right = 522.0
+offset_right = 815.0
 offset_bottom = 508.0
 
-[node name="TittleContainer" type="PanelContainer" parent="Container"]
+[node name="TittleContainer" type="PanelContainer" parent="Container" unique_id=1629304331]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_iq5ej")
 
-[node name="Tittle" type="Label" parent="Container/TittleContainer"]
+[node name="Tittle" type="Label" parent="Container/TittleContainer" unique_id=1922186240]
 layout_mode = 2
 size_flags_horizontal = 6
 text = "Select Methods to Override/Implement"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="Container/TittleContainer"]
+[node name="TextureRect" type="TextureRect" parent="Container/TittleContainer" unique_id=483110990]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 size_flags_horizontal = 8
 expand_mode = 1
 stretch_mode = 3
 
-[node name="HBoxContainer" type="HBoxContainer" parent="Container"]
+[node name="HBoxContainer" type="HBoxContainer" parent="Container" unique_id=22895006]
 layout_mode = 2
 
-[node name="order" type="Button" parent="Container/HBoxContainer"]
+[node name="order" type="Button" parent="Container/HBoxContainer" unique_id=392736061]
 layout_mode = 2
 tooltip_text = "Order by class inherited."
 text = "Order"
 icon = ExtResource("2_1udd6")
 
-[node name="virtual_generate_btn" type="Button" parent="Container/HBoxContainer"]
+[node name="virtual_generate_btn" type="Button" parent="Container/HBoxContainer" unique_id=741904706]
 layout_mode = 2
 tooltip_text = "Implement all custom virtual methods.
 (Only custom virtuals methods!)"
@@ -83,19 +86,34 @@ disabled = true
 text = "Generate"
 icon = ExtResource("2_iq5ej")
 
-[node name="interface_generate_btn" type="Button" parent="Container/HBoxContainer"]
+[node name="interface_generate_btn" type="Button" parent="Container/HBoxContainer" unique_id=2139365167]
 layout_mode = 2
 tooltip_text = "Implement all interface methods."
 disabled = true
 text = "Generate"
 icon = ExtResource("5_7bskm")
 
-[node name="Label" type="Label" parent="Container/HBoxContainer"]
+[node name="Label" type="Label" parent="Container/HBoxContainer" unique_id=452241085]
 layout_mode = 2
 size_flags_horizontal = 10
 text = "Filters Methods"
 
-[node name="public_btn" type="Button" parent="Container/HBoxContainer"]
+[node name="static_btn" type="Button" parent="Container/HBoxContainer" unique_id=824075913]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+tooltip_text = "Static  methods.
+
+Example:
+static func method()
+static func _another_method()
+static func foo()"
+theme_override_font_sizes/font_size = 16
+theme_override_styles/pressed = ExtResource("3_bpsl1")
+toggle_mode = true
+icon = ExtResource("6_rafhq")
+icon_alignment = 1
+
+[node name="public_btn" type="Button" parent="Container/HBoxContainer" unique_id=1040876140]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 tooltip_text = "Public methods.
@@ -110,7 +128,7 @@ toggle_mode = true
 icon = ExtResource("2_63hnu")
 icon_alignment = 1
 
-[node name="protected_btn" type="Button" parent="Container/HBoxContainer"]
+[node name="protected_btn" type="Button" parent="Container/HBoxContainer" unique_id=390406932]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 tooltip_text = "Protected/Virtual Methods.
@@ -125,7 +143,7 @@ button_pressed = true
 icon = ExtResource("2_iq5ej")
 icon_alignment = 1
 
-[node name="private_btn" type="Button" parent="Container/HBoxContainer"]
+[node name="private_btn" type="Button" parent="Container/HBoxContainer" unique_id=609666930]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 tooltip_text = "Private Methods.
@@ -139,7 +157,7 @@ toggle_mode = true
 icon = ExtResource("4_7bskm")
 icon_alignment = 1
 
-[node name="interface_btn" type="Button" parent="Container/HBoxContainer"]
+[node name="interface_btn" type="Button" parent="Container/HBoxContainer" unique_id=989804935]
 custom_minimum_size = Vector2(16, 16)
 layout_mode = 2
 tooltip_text = "Interfaces.
@@ -164,7 +182,7 @@ button_pressed = true
 icon = ExtResource("5_7bskm")
 icon_alignment = 1
 
-[node name="Tree" type="Tree" parent="Container"]
+[node name="Tree" type="Tree" parent="Container" unique_id=2016879511]
 custom_minimum_size = Vector2(128, 256)
 layout_mode = 2
 size_flags_vertical = 3
@@ -173,15 +191,15 @@ column_titles_visible = true
 hide_root = true
 select_mode = 2
 
-[node name="CheckConfig0" type="CheckBox" parent="Container"]
+[node name="CheckConfig0" type="CheckBox" parent="Container" unique_id=921675991]
 layout_mode = 2
 button_pressed = true
 text = "Generate at end of line"
 
-[node name="FooterContainer" type="HBoxContainer" parent="Container"]
+[node name="FooterContainer" type="HBoxContainer" parent="Container" unique_id=314370263]
 layout_mode = 2
 
-[node name="OkButton" type="Button" parent="Container/FooterContainer"]
+[node name="OkButton" type="Button" parent="Container/FooterContainer" unique_id=2091369368]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 size_flags_horizontal = 3
@@ -189,7 +207,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_knkse")
 disabled = true
 text = "Create"
 
-[node name="CancelButton" type="Button" parent="Container/FooterContainer"]
+[node name="CancelButton" type="Button" parent="Container/FooterContainer" unique_id=448299971]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
 size_flags_horizontal = 3
